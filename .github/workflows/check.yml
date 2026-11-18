@@ -1,0 +1,30 @@
+name: check
+
+# The skills name auretis commands, guide topics and flags. The CLI ships on
+# its own schedule, so this runs on every change and weekly against the
+# latest stable CLI, and fails when a skill names something the CLI lacks.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  skills-match-cli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the latest stable auretis CLI
+        run: |
+          curl -fsSL https://downloads.auretis.ai/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Check the skills against it
+        run: sh scripts/check-stub.sh auretis
