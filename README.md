@@ -23,7 +23,7 @@ npx skills add auretis/skills
 ## What it does
 
 Two things: install or update the `auretis` CLI, then run
-`auretis guide workflow` and follow it. Everything else comes from the CLI,
+`auretis guide start` and follow it. Everything else comes from the CLI,
 so it always matches the version you have installed: setup (you put your API
 token in `.env.auretis` yourself; it is never asked for in the chat), how to
 write, check and push tests, and the rules agents must follow.

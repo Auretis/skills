@@ -51,7 +51,7 @@ done
 
 # The commands the stub runs must work, offline, with no token or config.
 "$AURETIS" --version >/dev/null
-"$AURETIS" guide workflow >/dev/null
+"$AURETIS" guide start >/dev/null
 cache=$(mktemp -d)
 XDG_CACHE_HOME=$cache "$AURETIS" schema case --offline >/dev/null
 rm -rf "$cache"
